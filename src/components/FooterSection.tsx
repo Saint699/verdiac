@@ -48,7 +48,7 @@ export function FooterSection() {
         </div>
 
         {/* Middle 4-Column Row */}
-        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[302px_302px_302px_1fr] lg:gap-0 lg:py-[46px]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:grid-cols-2 lg:grid-cols-[302px_302px_302px_1fr] lg:gap-0 lg:py-[46px]">
           {/* Navigations */}
           <div>
             <h3 className="text-[17px] font-normal tracking-[-0.015em] text-[#003034]">
@@ -88,7 +88,7 @@ export function FooterSection() {
           </div>
 
           {/* Address */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-[17px] font-normal tracking-[-0.015em] text-[#003034]">
               Address
             </h3>
@@ -100,7 +100,7 @@ export function FooterSection() {
           </div>
 
           {/* Stay Connected */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-[17px] font-normal tracking-[-0.015em] text-[#003034]">
               Stay Connected
             </h3>

@@ -49,15 +49,15 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
         </motion.div>
 
         {/* Interactive Horizontal Accordion Cards */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:h-[512px]">
+        <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:h-[512px]">
           {SOLUTIONS.map((item, idx) => {
             const isActive = activeIndex === idx;
             return (
               <article
                 key={item.id}
                 onClick={() => setActiveIndex(idx)}
-                style={{ flexGrow: isActive ? 512 : 360 }}
-                className="group relative h-[440px] lg:h-[512px] min-w-0 flex-1 basis-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none transition-[flex-grow] duration-[560ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
+                style={{ "--card-grow": isActive ? 512 : 360 } as React.CSSProperties}
+                className="group relative flex w-full min-h-[280px] sm:min-h-[320px] flex-col justify-end lg:h-[512px] lg:min-h-0 lg:flex-1 lg:basis-0 lg:[flex-grow:var(--card-grow)] min-w-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none lg:transition-[flex-grow] lg:duration-[560ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)]"
               >
                 <img
                   src={item.image}
@@ -65,7 +65,7 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                   loading="eager"
                   decoding="async"
                   style={{ objectPosition: item.objectPosition }}
-                  className={`h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform ${
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform ${
                     isActive
                       ? "scale-[1.02] group-hover:scale-[1.05]"
                       : "scale-[1.05] group-hover:scale-[1.08]"
@@ -83,7 +83,7 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                   }}
                 />
 
-                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-7 sm:p-9 lg:p-[40px]">
+                <div className="relative z-10 flex flex-col justify-end pt-[160px] p-6 sm:pt-[180px] sm:p-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0 lg:p-[40px]">
                   <h3 className="text-[24px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-white">
                     {item.title}
                   </h3>

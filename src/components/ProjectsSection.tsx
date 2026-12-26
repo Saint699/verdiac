@@ -72,19 +72,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     {project.title}
                   </span>
 
-                  <span className="text-[16px] font-normal text-[#030303]/64">
-                    {project.location}
-                  </span>
+                  <div className="flex items-center gap-2 text-[15px] font-normal text-[#030303]/64 lg:contents lg:text-[16px]">
+                    <span>{project.location}</span>
+                    <span aria-hidden="true" className="lg:hidden">·</span>
+                    <span className="tabular-nums">{project.year}</span>
+                  </div>
 
-                  <span className="text-[16px] font-normal tabular-nums text-[#030303]/64">
-                    {project.year}
-                  </span>
-
-                  <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap lg:justify-end">
+                  <div className="flex flex-wrap items-center gap-2.5 lg:gap-3 lg:flex-nowrap lg:justify-end">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className={`inline-flex h-[48px] items-center justify-center rounded-full border px-5 text-[15px] font-normal whitespace-nowrap transition-colors duration-300 ease-out ${
+                        className={`inline-flex h-10 sm:h-11 lg:h-[48px] items-center justify-center rounded-full border px-4 lg:px-5 text-[14px] lg:text-[15px] font-normal whitespace-nowrap transition-colors duration-300 ease-out ${
                           isOpen
                             ? "border-[#003034] bg-[#003034] text-white"
                             : "border-[#003034]/12 bg-white text-[#003034] group-hover:border-[#003034]/35"
@@ -135,8 +133,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         className="pt-1 pb-8 lg:pb-[32px]"
                       >
                         {/* Dual-image gallery matching 936:320 + 320:320 ratio */}
-                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[936fr_320fr]">
-                          <div className="group relative h-[260px] sm:h-[320px] overflow-hidden rounded-[20px] bg-[#003034]">
+                        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[936fr_320fr]">
+                          <div className="group relative aspect-[16/10] sm:aspect-auto sm:h-[280px] lg:h-[320px] overflow-hidden rounded-[20px] bg-[#003034]">
                             <img
                               src={project.wideImage}
                               alt={project.wideAlt}
@@ -155,7 +153,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             />
                           </div>
 
-                          <div className="group relative h-[260px] sm:h-[320px] overflow-hidden rounded-[20px] bg-[#030303]">
+                          <div className="group relative aspect-[4/3] sm:aspect-auto sm:h-[280px] lg:h-[320px] overflow-hidden rounded-[20px] bg-[#030303]">
                             <img
                               src={project.squareImage}
                               alt={project.squareAlt}

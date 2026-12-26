@@ -259,7 +259,7 @@ export function DetailModals({
                   {modal.item.title}
                 </h3>
 
-                <div className="mt-5 grid grid-cols-3 gap-3">
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div className="rounded-[14px] bg-[#C2F86D]/30 p-3.5">
                     <div className="text-[11px] uppercase tracking-wider text-[#003034]/65">
                       Capacity

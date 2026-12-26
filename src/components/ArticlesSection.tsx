@@ -47,7 +47,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
             whileHover={{ scale: 1.01 }}
             transition={SPRING_TACTILE}
             onClick={() => onSelectArticle(activeArticle)}
-            className="relative h-[300px] sm:h-[358px] w-full cursor-pointer overflow-hidden rounded-[20px] bg-[#003034]"
+            className="relative aspect-[16/10] sm:aspect-auto sm:h-[358px] w-full cursor-pointer overflow-hidden rounded-[20px] bg-[#003034]"
           >
             <AnimatePresence initial={false} mode="wait">
               <motion.img
@@ -82,7 +82,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
                   onClick={() => setActiveIndex(idx)}
                   className="cursor-pointer border-b border-[#003034]/32 py-5 first:pt-0 lg:py-[22px] lg:first:pt-0"
                 >
-                  <div className="flex items-end justify-between gap-6">
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                     <div className="min-w-0 flex-1">
                       <h3
                         className={`text-[21px] sm:text-[23px] font-normal leading-[1.24] tracking-[-0.02em] transition-colors duration-200 ${
