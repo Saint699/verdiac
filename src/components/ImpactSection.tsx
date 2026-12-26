@@ -60,7 +60,7 @@ export function ImpactSection() {
         </motion.div>
 
         {/* Right Edge-Bleed Photo Stage with Floating White Viewfinder Card */}
-        <div className="relative mx-4 sm:mx-6 lg:mx-0 flex flex-col items-center justify-between lg:block lg:h-[538px] lg:flex-1 overflow-hidden rounded-[20px] lg:rounded-none lg:rounded-l-[20px] bg-[#002326] px-4 py-6 sm:p-8 lg:p-0">
+        <div className="relative mx-4 sm:mx-6 lg:mx-0 flex flex-col items-center justify-between lg:min-h-[538px] lg:flex-1 lg:justify-center overflow-hidden rounded-[20px] lg:rounded-none lg:rounded-l-[20px] bg-[#002326] px-4 py-6 sm:p-8 lg:px-6 lg:py-[56px]">
           {/* Background full-bleed image */}
           <AnimatePresence initial={false} mode="wait" custom={direction}>
             <motion.img
@@ -86,12 +86,12 @@ export function ImpactSection() {
             }}
           />
 
-          {/* Centered Floating White Card — resizes naturally to fit text on mobile */}
-          <div className="relative z-10 flex w-full items-center justify-center lg:h-full lg:px-6">
+          {/* Centered Floating White Card — resizes naturally to fit text on every slide */}
+          <div className="relative z-10 flex w-full items-center justify-center">
             <motion.div
               whileHover={{ y: -4 }}
               transition={SPRING_TACTILE}
-              className="relative w-full max-w-[340px] lg:h-[418px] lg:max-w-[320px] overflow-hidden rounded-[20px] bg-white p-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]"
+              className="relative h-auto w-full max-w-[340px] lg:max-w-[320px] lg:min-h-[418px] overflow-hidden rounded-[20px] bg-white p-4 pb-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]"
             >
               <AnimatePresence initial={false} mode="wait" custom={direction}>
                 <motion.div
@@ -101,7 +101,7 @@ export function ImpactSection() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: direction * -28 }}
                   transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
-                  className="flex flex-col lg:h-full"
+                  className="flex flex-col"
                 >
                   <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[256px] w-full shrink-0 overflow-hidden rounded-[14px] bg-[#DCE5E7]">
                     <img
@@ -111,7 +111,7 @@ export function ImpactSection() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="pt-4 pb-1 lg:pt-5 lg:pb-0">
+                  <div className="pt-4 lg:pt-5">
                     <h3 className="text-[20px] sm:text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-[#003034]">
                       {slide.title}
                     </h3>
