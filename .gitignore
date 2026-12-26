@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js build output
+/.next/
+/out/
+next-env.d.ts
+
+# Vercel
+/.vercel
+
+# Source design SVG (129 MB - exceeds GitHub 100 MB limit)
+Verdiac - Landing Page.svg
+
+# Env & logs
+.env*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

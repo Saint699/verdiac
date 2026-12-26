@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-verdiac-lime: #C2F86D;
+  --color-verdiac-teal: #003034;
+  --color-verdiac-charcoal: #030303;
+  --color-verdiac-slate: #0F0F0F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-poppins), "Poppins", sans-serif;
+    color: #003034;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #003034;
+  }
+
+  ::selection {
+    background-color: #C2F86D;
+    color: #003034;
+  }
+}
+
+.impact-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 41px 41px;
+  -webkit-mask-image: radial-gradient(ellipse 667px 508px at 48% 95%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 667px 508px at 48% 95%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
