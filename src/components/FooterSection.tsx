@@ -151,13 +151,13 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Bottom Copyright, Legal & Social Row */}
-        <div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center lg:pt-[18px] lg:pb-[44px]">
-          <p className="text-[14px] text-[#030303] lg:w-[312px]">
+        {/* Bottom Copyright, Legal & Social Row aligned to same 4-column grid */}
+        <div className="grid grid-cols-1 gap-5 py-8 sm:grid-cols-2 lg:grid-cols-[302px_302px_302px_1fr] lg:items-center lg:gap-0 lg:pt-[18px] lg:pb-[44px]">
+          <p className="text-[14px] text-[#030303]">
             Copyright © Verdiac 2025
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 text-[14px] text-[#030303]/64 lg:flex-1">
+          <div className="flex flex-wrap items-center gap-6 text-[14px] text-[#030303]/64 lg:col-span-2">
             <a href="#top" className="transition-colors hover:text-[#003034]">
               Privacy Policy
             </a>
@@ -169,7 +169,7 @@ export function FooterSection() {
             </a>
           </div>
 
-          <div className="flex items-center gap-7 text-[#003034]">
+          <div className="flex items-center gap-7 text-[#003034] lg:justify-end">
             {[
               { label: "X", Icon: XIcon, href: "#top" },
               { label: "Facebook", Icon: FacebookIcon, href: "#top" },
@@ -200,9 +200,7 @@ export function FooterSection() {
         transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
         className="w-full overflow-hidden text-[#003034] leading-none"
       >
-        <div className="mx-auto max-w-[1440px]">
-          <FooterGiantWordmark className="block w-full h-auto" />
-        </div>
+        <FooterGiantWordmark className="block w-full h-auto" />
       </motion.div>
     </footer>
   );

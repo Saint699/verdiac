@@ -107,7 +107,7 @@ export function HeroSection() {
             initial={{ y: 16 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: EASE_OUT_EXPO }}
-            className="max-w-[470px] text-[16px] sm:text-[18px] font-normal leading-[1.52] text-[#003034]/65 lg:mb-1 lg:mr-2"
+            className="max-w-[470px] text-[16px] sm:text-[18px] font-normal leading-[1.52] text-[#003034]/65 lg:mb-1"
           >
             At Verdiac, we{" "}
             <strong className="font-semibold text-[#003034]">empower</strong>{" "}
@@ -146,8 +146,8 @@ export function HeroSection() {
           />
 
           {/* Bottom Stats & Explore More */}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-6 pb-8 sm:px-10 sm:pb-12 md:flex-row md:items-end md:justify-between lg:px-[40px] lg:pb-[74px]">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-10 lg:gap-16">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-6 pb-8 sm:px-10 sm:pb-12 md:flex-row md:items-end md:justify-between lg:px-[40px] lg:pb-[76px]">
+            <div className="flex flex-wrap items-end gap-x-10 gap-y-5 lg:gap-x-[56px]">
               {HERO_STATS.map((stat, i) => (
                 <motion.div
                   key={stat.boldLabel}

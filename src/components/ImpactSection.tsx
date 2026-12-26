@@ -27,7 +27,7 @@ export function ImpactSection() {
   return (
     <section
       id="impact"
-      className="relative overflow-hidden bg-[#003034] py-12 lg:py-[40px] lg:min-h-[618px]"
+      className="relative scroll-mt-20 overflow-hidden bg-[#003034] py-12 lg:py-[40px] lg:min-h-[618px]"
     >
       {/* Elliptically masked subtle square grid overlay from SVG #49 */}
       <div
@@ -35,14 +35,14 @@ export function ImpactSection() {
         className="impact-grid-overlay pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-0">
-        {/* Left Copy Column */}
+      <div className="relative z-10 flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:gap-0">
+        {/* Left Copy Column aligned to 1280px grid rail */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
-          className="px-5 sm:px-8 lg:w-[604px] lg:shrink-0 lg:pl-[80px] lg:pr-12"
+          className="px-5 sm:px-8 lg:w-[max(604px,calc(50vw-116px))] lg:shrink-0 lg:pl-[max(80px,calc(50vw-640px))] lg:pr-12"
         >
           <span className="inline-flex items-start gap-1 text-[16px] font-normal text-white">
             <sup className="mt-1.5 text-[10px] font-medium opacity-90">02</sup>
@@ -111,7 +111,7 @@ export function ImpactSection() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="pt-5 px-0.5">
+                  <div className="pt-5">
                     <h3 className="text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-[#003034]">
                       {slide.title}
                     </h3>
@@ -125,7 +125,7 @@ export function ImpactSection() {
           </div>
 
           {/* Previous / Next Controls anchored bottom-left and bottom-right */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-6 pb-8 sm:px-12 sm:pb-[48px] lg:px-[82px]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-6 pb-8 sm:px-12 sm:pb-[52px] lg:px-[82px]">
             <motion.button
               type="button"
               onClick={handlePrev}

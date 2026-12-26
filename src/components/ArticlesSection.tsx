@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ARTICLES, type ArticleItem } from "@/data/verdiacData";
 import { EASE_OUT_EXPO, SPRING_TACTILE } from "@/lib/motion";
 
+const ACCORDION_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
+
 interface ArticlesSectionProps {
   onSelectArticle: (article: ArticleItem) => void;
 }
@@ -16,7 +18,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
   return (
     <section
       id="resources"
-      className="bg-white pt-[52px] pb-[44px] lg:pt-[52px] lg:pb-[40px]"
+      className="scroll-mt-20 bg-white pt-[52px] pb-[44px] lg:pt-[52px] lg:pb-[40px]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[80px]">
         {/* Header Row */}
@@ -71,19 +73,16 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
           </motion.div>
 
           {/* Right Article Rows */}
-          <div>
+          <div className="flex flex-col lg:min-h-[358px]">
             {ARTICLES.map((article, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <div
                   key={article.id}
-                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
-                  className={`cursor-pointer border-b border-[#003034]/32 transition-colors ${
-                    isActive ? "pb-6 pt-1 lg:pt-1 lg:pb-7" : "py-5 lg:py-[24px]"
-                  }`}
+                  className="cursor-pointer border-b border-[#003034]/32 py-5 first:pt-0 lg:py-[22px] lg:first:pt-0"
                 >
-                  <div className="flex items-start justify-between gap-6">
+                  <div className="flex items-end justify-between gap-6">
                     <div className="min-w-0 flex-1">
                       <h3
                         className={`text-[21px] sm:text-[23px] font-normal leading-[1.24] tracking-[-0.02em] transition-colors duration-200 ${
@@ -97,16 +96,39 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
 
                       <AnimatePresence initial={false}>
                         {isActive && (
-                          <motion.p
+                          <motion.div
                             key="excerpt"
-                            initial={{ opacity: 0, height: 0, y: 6 }}
-                            animate={{ opacity: 1, height: "auto", y: 0 }}
-                            exit={{ opacity: 0, height: 0, y: 4 }}
-                            transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                            className="mt-3 max-w-[400px] overflow-hidden text-[14.5px] leading-[1.52] text-[#030303]/64"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{
+                              height: "auto",
+                              opacity: 1,
+                              transition: {
+                                height: { duration: 0.4, ease: ACCORDION_EASE },
+                                opacity: {
+                                  duration: 0.28,
+                                  delay: 0.06,
+                                  ease: "easeOut",
+                                },
+                              },
+                            }}
+                            exit={{
+                              height: 0,
+                              opacity: 0,
+                              transition: {
+                                opacity: { duration: 0.14, ease: "easeIn" },
+                                height: {
+                                  duration: 0.3,
+                                  delay: 0.03,
+                                  ease: ACCORDION_EASE,
+                                },
+                              },
+                            }}
+                            className="overflow-hidden"
                           >
-                            {article.excerpt}
-                          </motion.p>
+                            <p className="max-w-[400px] pt-3 text-[14.5px] leading-[1.52] text-[#030303]/64">
+                              {article.excerpt}
+                            </p>
+                          </motion.div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -117,9 +139,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
                         e.stopPropagation();
                         onSelectArticle(article);
                       }}
-                      className={`shrink-0 cursor-pointer border-b border-[#003034] pb-0.5 text-[14.5px] font-normal text-[#003034] transition-opacity hover:opacity-65 whitespace-nowrap ${
-                        isActive ? "self-end lg:mb-1" : "self-center"
-                      }`}
+                      className="shrink-0 cursor-pointer border-b border-[#003034] pb-0.5 text-[14.5px] font-normal text-[#003034] transition-opacity hover:opacity-65 whitespace-nowrap"
                     >
                       Read More
                     </button>

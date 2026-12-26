@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SOLUTIONS, type SolutionItem } from "@/data/verdiacData";
 import { PillArrowButton } from "./PillArrowButton";
-import { EASE_OUT_EXPO, SPRING_TACTILE } from "@/lib/motion";
+import { EASE_OUT_EXPO } from "@/lib/motion";
+
+const ACCORDION_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 interface SolutionsSectionProps {
   onSelectSolution: (solution: SolutionItem) => void;
@@ -16,7 +18,7 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
   return (
     <section
       id="solutions"
-      className="bg-white pt-[76px] pb-[60px] lg:pt-[92px] lg:pb-[64px]"
+      className="scroll-mt-20 bg-white pt-[76px] pb-[48px] lg:pt-[92px] lg:pb-[44px]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[80px]">
         {/* Header Row matching exact SVG positions */}
@@ -51,21 +53,23 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
           {SOLUTIONS.map((item, idx) => {
             const isActive = activeIndex === idx;
             return (
-              <motion.article
+              <article
                 key={item.id}
-                layout
-                transition={SPRING_TACTILE}
                 onClick={() => setActiveIndex(idx)}
                 style={{ flexGrow: isActive ? 512 : 360 }}
-                className={`group relative h-[440px] lg:h-[512px] min-w-0 flex-1 basis-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none`}
+                className="group relative h-[440px] lg:h-[512px] min-w-0 flex-1 basis-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none transition-[flex-grow] duration-[560ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
               >
-                <motion.img
+                <img
                   src={item.image}
                   alt={item.alt}
-                  animate={{ scale: isActive ? 1.02 : 1.05 }}
-                  transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+                  loading="eager"
+                  decoding="async"
                   style={{ objectPosition: item.objectPosition }}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  className={`h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform ${
+                    isActive
+                      ? "scale-[1.02] group-hover:scale-[1.05]"
+                      : "scale-[1.05] group-hover:scale-[1.08]"
+                  }`}
                 />
 
                 {/* Bottom dark gradient matching exact SVG paint1/2/3 */}
@@ -80,35 +84,60 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                 />
 
                 <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-7 sm:p-9 lg:p-[40px]">
-                  <motion.h3
-                    layout="position"
-                    transition={SPRING_TACTILE}
-                    className="text-[24px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-white"
-                  >
+                  <h3 className="text-[24px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-white">
                     {item.title}
-                  </motion.h3>
+                  </h3>
 
-                  <AnimatePresence initial={false} mode="popLayout">
+                  <AnimatePresence initial={false}>
                     {isActive && (
                       <motion.div
                         key="details"
-                        initial={{ opacity: 0, height: 0, y: 12 }}
-                        animate={{ opacity: 1, height: "auto", y: 0 }}
-                        exit={{ opacity: 0, height: 0, y: 8 }}
-                        transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{
+                          height: "auto",
+                          opacity: 1,
+                          transition: {
+                            height: { duration: 0.48, ease: ACCORDION_EASE },
+                            opacity: {
+                              duration: 0.3,
+                              delay: 0.1,
+                              ease: "easeOut",
+                            },
+                          },
+                        }}
+                        exit={{
+                          height: 0,
+                          opacity: 0,
+                          transition: {
+                            opacity: { duration: 0.15, ease: "easeIn" },
+                            height: {
+                              duration: 0.36,
+                              delay: 0.04,
+                              ease: ACCORDION_EASE,
+                            },
+                          },
+                        }}
                         className="overflow-hidden"
                       >
-                        <p className="mt-3 text-[15px] font-medium text-white/85">
-                          {item.subtitle}
-                        </p>
-                        <p className="mt-4 max-w-[405px] text-[15px] leading-[1.58] text-white/80">
-                          {item.description}
-                        </p>
+                        <motion.div
+                          initial={{ y: 8 }}
+                          animate={{ y: 0 }}
+                          exit={{ y: 4 }}
+                          transition={{ duration: 0.38, ease: ACCORDION_EASE }}
+                          className="pt-3 lg:w-[420px]"
+                        >
+                          <p className="text-[15px] font-medium text-white/85">
+                            {item.subtitle}
+                          </p>
+                          <p className="mt-4 max-w-[405px] text-[15px] leading-[1.58] text-white/80">
+                            {item.description}
+                          </p>
+                        </motion.div>
                       </motion.div>
                     )}
                   </AnimatePresence>
 
-                  <motion.div layout="position" className="mt-7">
+                  <div className="mt-7">
                     <PillArrowButton
                       label="More Details"
                       variant={isActive ? "light" : "outline-white"}
@@ -117,9 +146,9 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                         onSelectSolution(item);
                       }}
                     />
-                  </motion.div>
+                  </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

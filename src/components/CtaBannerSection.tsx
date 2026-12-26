@@ -23,7 +23,7 @@ export function CtaBannerSection({ onGetInvolved }: CtaBannerSectionProps) {
       ref={ref}
       className="bg-white py-10 lg:py-[40px]"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 lg:grid-cols-[836fr_580fr]">
+      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-[836fr_580fr]">
         {/* Left edge-bleed photo banner */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
@@ -49,7 +49,7 @@ export function CtaBannerSection({ onGetInvolved }: CtaBannerSectionProps) {
             }}
           />
 
-          <div className="absolute inset-0 flex items-center px-7 sm:px-12 lg:px-[80px]">
+          <div className="absolute inset-0 flex items-center px-7 sm:px-12 lg:pl-[max(80px,calc(50vw-640px))] lg:pr-12">
             <h2 className="max-w-[460px] text-[42px] sm:text-[52px] lg:text-[62px] font-normal leading-[1.08] tracking-[-0.03em] text-white">
               For a Brighter,
               <br />

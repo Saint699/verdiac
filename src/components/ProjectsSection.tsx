@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PROJECTS, type ProjectItem } from "@/data/verdiacData";
 import { PillArrowButton } from "./PillArrowButton";
-import { EASE_OUT_EXPO, SPRING_TACTILE } from "@/lib/motion";
+import { EASE_OUT_EXPO } from "@/lib/motion";
+
+const ACCORDION_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -16,7 +18,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="bg-white pt-[60px] pb-[44px] lg:pt-[56px] lg:pb-[40px]"
+      className="scroll-mt-20 bg-white pt-[60px] pb-[44px] lg:pt-[56px] lg:pb-[40px]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[80px]">
         {/* Header Row */}
@@ -62,12 +64,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     )
                   }
                   aria-expanded={isOpen}
-                  className={`group grid w-full cursor-pointer grid-cols-1 items-center gap-4 text-left transition-colors lg:grid-cols-[392px_256px_112px_1fr] ${
-                    isOpen ? "py-5 lg:py-[18px]" : "py-5 lg:py-[24px]"
-                  }`}
+                  className="group grid w-full cursor-pointer grid-cols-1 items-center gap-4 py-6 text-left transition-colors lg:grid-cols-[392px_256px_112px_1fr] lg:py-[28px]"
                 >
                   <span
-                    className={`text-[24px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-[#003034] transition-transform duration-300 group-hover:translate-x-1`}
+                    className="text-[24px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-[#003034] transition-transform duration-300 group-hover:translate-x-1"
                   >
                     {project.title}
                   </span>
@@ -82,18 +82,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
                   <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap lg:justify-end">
                     {project.tags.map((tag) => (
-                      <motion.span
+                      <span
                         key={tag}
-                        layout
-                        transition={SPRING_TACTILE}
-                        className={`inline-flex h-[48px] items-center justify-center rounded-full border px-5 text-[15px] font-normal whitespace-nowrap transition-colors duration-300 ${
+                        className={`inline-flex h-[48px] items-center justify-center rounded-full border px-5 text-[15px] font-normal whitespace-nowrap transition-colors duration-300 ease-out ${
                           isOpen
                             ? "border-[#003034] bg-[#003034] text-white"
                             : "border-[#003034]/12 bg-white text-[#003034] group-hover:border-[#003034]/35"
                         }`}
                       >
                         {tag}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
                 </button>
@@ -102,19 +100,48 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {isOpen && (
                     <motion.div
                       key={`content-${project.id}`}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{
+                        height: "auto",
+                        opacity: 1,
+                        transition: {
+                          height: { duration: 0.46, ease: ACCORDION_EASE },
+                          opacity: {
+                            duration: 0.32,
+                            delay: 0.08,
+                            ease: "easeOut",
+                          },
+                        },
+                      }}
+                      exit={{
+                        height: 0,
+                        opacity: 0,
+                        transition: {
+                          opacity: { duration: 0.15, ease: "easeIn" },
+                          height: {
+                            duration: 0.36,
+                            delay: 0.04,
+                            ease: ACCORDION_EASE,
+                          },
+                        },
+                      }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-8 lg:pb-[32px] pt-2">
+                      <motion.div
+                        initial={{ y: -8 }}
+                        animate={{ y: 0 }}
+                        exit={{ y: -6 }}
+                        transition={{ duration: 0.38, ease: ACCORDION_EASE }}
+                        className="pt-1 pb-8 lg:pb-[32px]"
+                      >
                         {/* Dual-image gallery matching 936:320 + 320:320 ratio */}
                         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[936fr_320fr]">
                           <div className="group relative h-[260px] sm:h-[320px] overflow-hidden rounded-[20px] bg-[#003034]">
                             <img
                               src={project.wideImage}
                               alt={project.wideAlt}
+                              loading="eager"
+                              decoding="async"
                               style={{ objectPosition: project.widePosition }}
                               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                             />
@@ -132,6 +159,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             <img
                               src={project.squareImage}
                               alt={project.squareAlt}
+                              loading="eager"
+                              decoding="async"
                               style={{ objectPosition: project.squarePosition }}
                               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                             />
@@ -159,7 +188,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             />
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>
