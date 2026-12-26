@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { ARTICLES, type ArticleItem } from "@/data/verdiacData";
+import { SmoothCollapse, SmoothImageCrossfade } from "./SmoothPrimitives";
 import { EASE_OUT_EXPO, SPRING_TACTILE } from "@/lib/motion";
-
-const ACCORDION_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 interface ArticlesSectionProps {
   onSelectArticle: (article: ArticleItem) => void;
@@ -14,6 +13,16 @@ interface ArticlesSectionProps {
 export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeArticle = ARTICLES[activeIndex];
+
+  const images = useMemo(
+    () =>
+      ARTICLES.map((a) => ({
+        src: a.image,
+        alt: a.alt,
+        objectPosition: a.objectPosition,
+      })),
+    []
+  );
 
   return (
     <section
@@ -44,30 +53,22 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
         {/* Main Content Grid: Left 564x358 image + Right 4 stacked rows */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[564px_1fr] lg:gap-[24px] lg:items-start">
           <motion.div
-            whileHover={{ scale: 1.01 }}
+            whileHover={{ scale: 1.008 }}
             transition={SPRING_TACTILE}
             onClick={() => onSelectArticle(activeArticle)}
-            className="relative aspect-[16/10] sm:aspect-auto sm:h-[358px] w-full cursor-pointer overflow-hidden rounded-[20px] bg-[#003034]"
+            className="relative aspect-[16/10] sm:aspect-auto sm:h-[358px] w-full cursor-pointer overflow-hidden rounded-[20px] bg-[#DCE5E7]"
           >
-            <AnimatePresence initial={false} mode="wait">
-              <motion.img
-                key={activeArticle.id}
-                src={activeArticle.image}
-                alt={activeArticle.alt}
-                initial={{ opacity: 0.25, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25, scale: 1.02 }}
-                transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                style={{ objectPosition: activeArticle.objectPosition }}
-                className="h-full w-full object-cover"
-              />
-            </AnimatePresence>
+            <SmoothImageCrossfade
+              images={images}
+              activeIndex={activeIndex}
+              className="h-full w-full"
+            />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+              className="pointer-events-none absolute inset-0 z-[3]"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(0,48,52,0) 58%, rgba(0,48,52,0.5) 100%)",
+                  "linear-gradient(180deg, rgba(0,48,52,0) 64%, rgba(0,48,52,0.32) 100%)",
               }}
             />
           </motion.div>
@@ -85,7 +86,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                     <div className="min-w-0 flex-1">
                       <h3
-                        className={`text-[21px] sm:text-[23px] font-normal leading-[1.24] tracking-[-0.02em] transition-colors duration-200 ${
+                        className={`text-[21px] sm:text-[23px] font-normal leading-[1.24] tracking-[-0.02em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? "text-[#003034]"
                             : "text-[#030303]/64 hover:text-[#003034]"
@@ -94,43 +95,11 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
                         {article.title}
                       </h3>
 
-                      <AnimatePresence initial={false}>
-                        {isActive && (
-                          <motion.div
-                            key="excerpt"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{
-                              height: "auto",
-                              opacity: 1,
-                              transition: {
-                                height: { duration: 0.4, ease: ACCORDION_EASE },
-                                opacity: {
-                                  duration: 0.28,
-                                  delay: 0.06,
-                                  ease: "easeOut",
-                                },
-                              },
-                            }}
-                            exit={{
-                              height: 0,
-                              opacity: 0,
-                              transition: {
-                                opacity: { duration: 0.14, ease: "easeIn" },
-                                height: {
-                                  duration: 0.3,
-                                  delay: 0.03,
-                                  ease: ACCORDION_EASE,
-                                },
-                              },
-                            }}
-                            className="overflow-hidden"
-                          >
-                            <p className="max-w-[400px] pt-3 text-[14.5px] leading-[1.52] text-[#030303]/64">
-                              {article.excerpt}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      <SmoothCollapse isOpen={isActive}>
+                        <p className="max-w-[400px] pt-3 text-[14.5px] leading-[1.52] text-[#030303]/64">
+                          {article.excerpt}
+                        </p>
+                      </SmoothCollapse>
                     </div>
 
                     <button
@@ -139,7 +108,7 @@ export function ArticlesSection({ onSelectArticle }: ArticlesSectionProps) {
                         e.stopPropagation();
                         onSelectArticle(article);
                       }}
-                      className="shrink-0 cursor-pointer border-b border-[#003034] pb-0.5 text-[14.5px] font-normal text-[#003034] transition-opacity hover:opacity-65 whitespace-nowrap"
+                      className="shrink-0 cursor-pointer border-b border-[#003034] pb-0.5 text-[14.5px] font-normal text-[#003034] transition-opacity duration-300 hover:opacity-65 whitespace-nowrap"
                     >
                       Read More
                     </button>

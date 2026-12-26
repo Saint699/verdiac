@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { SOLUTIONS, type SolutionItem } from "@/data/verdiacData";
 import { PillArrowButton } from "./PillArrowButton";
+import { SmoothCollapse } from "./SmoothPrimitives";
 import { EASE_OUT_EXPO } from "@/lib/motion";
-
-const ACCORDION_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 interface SolutionsSectionProps {
   onSelectSolution: (solution: SolutionItem) => void;
@@ -56,8 +55,10 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
               <article
                 key={item.id}
                 onClick={() => setActiveIndex(idx)}
-                style={{ "--card-grow": isActive ? 512 : 360 } as React.CSSProperties}
-                className="group relative flex w-full min-h-[280px] sm:min-h-[320px] flex-col justify-end lg:h-[512px] lg:min-h-0 lg:flex-1 lg:basis-0 lg:[flex-grow:var(--card-grow)] min-w-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none lg:transition-[flex-grow] lg:duration-[560ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)]"
+                style={
+                  { "--card-grow": isActive ? 512 : 360 } as React.CSSProperties
+                }
+                className="group relative flex w-full min-h-[280px] sm:min-h-[320px] flex-col justify-end lg:h-[512px] lg:min-h-0 lg:flex-1 lg:basis-0 lg:[flex-grow:var(--card-grow)] min-w-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#003034] select-none lg:transition-[flex-grow] lg:duration-[680ms] lg:ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <img
                   src={item.image}
@@ -65,7 +66,7 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                   loading="eager"
                   decoding="async"
                   style={{ objectPosition: item.objectPosition }}
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform ${
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                     isActive
                       ? "scale-[1.02] group-hover:scale-[1.05]"
                       : "scale-[1.05] group-hover:scale-[1.08]"
@@ -75,7 +76,7 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                 {/* Bottom dark gradient matching exact SVG paint1/2/3 */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-[600ms]"
                   style={{
                     background: isActive
                       ? "linear-gradient(180deg, rgba(3,3,3,0) 6%, rgba(3,3,3,0.52) 52%, rgba(3,3,3,0.92) 100%)"
@@ -88,54 +89,16 @@ export function SolutionsSection({ onSelectSolution }: SolutionsSectionProps) {
                     {item.title}
                   </h3>
 
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        key="details"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                          transition: {
-                            height: { duration: 0.48, ease: ACCORDION_EASE },
-                            opacity: {
-                              duration: 0.3,
-                              delay: 0.1,
-                              ease: "easeOut",
-                            },
-                          },
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                          transition: {
-                            opacity: { duration: 0.15, ease: "easeIn" },
-                            height: {
-                              duration: 0.36,
-                              delay: 0.04,
-                              ease: ACCORDION_EASE,
-                            },
-                          },
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <motion.div
-                          initial={{ y: 8 }}
-                          animate={{ y: 0 }}
-                          exit={{ y: 4 }}
-                          transition={{ duration: 0.38, ease: ACCORDION_EASE }}
-                          className="pt-3 lg:w-[420px]"
-                        >
-                          <p className="text-[15px] font-medium text-white/85">
-                            {item.subtitle}
-                          </p>
-                          <p className="mt-4 max-w-[405px] text-[15px] leading-[1.58] text-white/80">
-                            {item.description}
-                          </p>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <SmoothCollapse isOpen={isActive}>
+                    <div className="pt-3 lg:w-[420px]">
+                      <p className="text-[15px] font-medium text-white/85">
+                        {item.subtitle}
+                      </p>
+                      <p className="mt-4 max-w-[405px] text-[15px] leading-[1.58] text-white/80">
+                        {item.description}
+                      </p>
+                    </div>
+                  </SmoothCollapse>
 
                   <div className="mt-7">
                     <PillArrowButton

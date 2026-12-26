@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { IMPACT_SLIDES } from "@/data/verdiacData";
+import { SmoothImageCrossfade } from "./SmoothPrimitives";
 import { EASE_OUT_EXPO, SPRING_TACTILE } from "@/lib/motion";
 
 export function ImpactSection() {
@@ -11,6 +12,15 @@ export function ImpactSection() {
   const [direction, setDirection] = useState(1);
 
   const slide = IMPACT_SLIDES[index];
+  const images = useMemo(
+    () =>
+      IMPACT_SLIDES.map((s) => ({
+        src: s.image,
+        alt: s.alt,
+        objectPosition: s.objectPosition,
+      })),
+    []
+  );
 
   const handleNext = () => {
     setDirection(1);
@@ -61,66 +71,64 @@ export function ImpactSection() {
 
         {/* Right Edge-Bleed Photo Stage with Floating White Viewfinder Card */}
         <div className="relative mx-4 sm:mx-6 lg:mx-0 flex flex-col items-center justify-between lg:min-h-[538px] lg:flex-1 lg:justify-center overflow-hidden rounded-[20px] lg:rounded-none lg:rounded-l-[20px] bg-[#002326] px-4 py-6 sm:p-8 lg:px-6 lg:py-[56px]">
-          {/* Background full-bleed image */}
-          <AnimatePresence initial={false} mode="wait" custom={direction}>
-            <motion.img
-              key={`bg-${slide.id}`}
-              src={slide.image}
-              alt={slide.alt}
-              initial={{ opacity: 0.2, scale: 1.06 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.2, scale: 1.03 }}
-              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              style={{ objectPosition: slide.objectPosition }}
-              className="absolute inset-0 h-full w-full object-cover"
+          {/* Background full-bleed simultaneous crossfade — zero green flash */}
+          <div className="pointer-events-none absolute inset-0 z-0">
+            <SmoothImageCrossfade
+              images={images}
+              activeIndex={index}
+              className="h-full w-full"
             />
-          </AnimatePresence>
+          </div>
 
           {/* Subtle dark bottom gradient matching SVG paint4_linear */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 z-[4]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(3,3,3,0) 40%, rgba(3,3,3,0.78) 100%)",
+                "linear-gradient(180deg, rgba(3,3,3,0) 40%, rgba(3,3,3,0.72) 100%)",
             }}
           />
 
-          {/* Centered Floating White Card — resizes naturally to fit text on every slide */}
+          {/* Centered Floating White Card — resizes smoothly to fit text on every slide */}
           <div className="relative z-10 flex w-full items-center justify-center">
             <motion.div
+              layout
               whileHover={{ y: -4 }}
-              transition={SPRING_TACTILE}
+              transition={{
+                layout: { duration: 0.48, ease: EASE_OUT_EXPO },
+                y: SPRING_TACTILE,
+              }}
               className="relative h-auto w-full max-w-[340px] lg:max-w-[320px] lg:min-h-[418px] overflow-hidden rounded-[20px] bg-white p-4 pb-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]"
             >
-              <AnimatePresence initial={false} mode="wait" custom={direction}>
-                <motion.div
-                  key={`card-${slide.id}`}
-                  custom={direction}
-                  initial={{ opacity: 0, x: direction * 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction * -28 }}
-                  transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
-                  className="flex flex-col"
-                >
-                  <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[256px] w-full shrink-0 overflow-hidden rounded-[14px] bg-[#DCE5E7]">
-                    <img
-                      src={slide.image}
-                      alt={slide.alt}
-                      style={{ objectPosition: slide.objectPosition }}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="pt-4 lg:pt-5">
+              {/* Inset photo crossfade — stays solid with zero blank flash */}
+              <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:h-[256px] w-full shrink-0 overflow-hidden rounded-[14px] bg-[#DCE5E7]">
+                <SmoothImageCrossfade
+                  images={images}
+                  activeIndex={index}
+                  className="h-full w-full"
+                />
+              </div>
+
+              <div className="relative overflow-hidden pt-4 lg:pt-5">
+                <AnimatePresence initial={false} mode="wait" custom={direction}>
+                  <motion.div
+                    key={`text-${slide.id}`}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -14 }}
+                    transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                  >
                     <h3 className="text-[20px] sm:text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-[#003034]">
                       {slide.title}
                     </h3>
                     <p className="mt-2.5 text-[14px] leading-[1.52] text-[#0F0F0F]/64">
                       {slide.description}
                     </p>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </motion.div>
           </div>
 
