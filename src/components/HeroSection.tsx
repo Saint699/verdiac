@@ -4,11 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { HERO_STATS } from "@/data/verdiacData";
 import { MouseScrollIcon, VerdiacWatermark } from "./VerdiacIcons";
-import { WindmillVideoLayer } from "./WindmillVideoLayer";
+import { Windmill3DScene } from "./Windmill3DScene";
 import { EASE_OUT_EXPO, SPRING_GENTLE } from "@/lib/motion";
 
-// Pure locked 16:9 geometry shared by the blue sky backdrop and keyed real video layer
-// so the field horizon and windmill bases stay 100% locked across every breakpoint and scroll offset.
+// Pure locked 16:9 geometry shared by the clean photo backdrop and transparent Three.js 3D layer
+// so the field horizon, dike line, and turbine foundations stay 100% locked across every breakpoint.
 const SCENE_CLASS =
   "absolute bottom-[-18px] left-1/2 aspect-[16/9] h-[126%] w-auto max-w-none -translate-x-[66.95%] sm:bottom-[-24px] sm:h-[145%] sm:-translate-x-[62%] lg:bottom-[-30px] lg:left-0 lg:h-auto lg:w-full lg:translate-x-0 origin-bottom will-change-transform";
 
@@ -126,7 +126,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Hero Media Frame + Real Keyed Windmill Video Breaking OVER Text */}
+      {/* Bottom Hero Media Frame + Real-Time Three.js 3D Wind Turbines Breaking OVER Text */}
       <div className="relative z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[40px]">
         <motion.div
           initial={{ y: 24, scale: 0.99 }}
@@ -134,21 +134,21 @@ export function HeroSection() {
           transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
           className="relative flex min-h-[500px] sm:min-h-[450px] lg:h-[434px] lg:min-h-0 w-full flex-col justify-end"
         >
-          {/* Layer A: Clipped rounded card containing pure blue sky & clouds backdrop */}
+          {/* Layer A: Clipped rounded card containing photo backdrop (distant turbines, dike & crop field intact) */}
           <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden rounded-t-[20px] bg-[#4D86BA]">
             <motion.div
               style={{ y: imageY, scale: imageScale }}
               className={SCENE_CLASS}
             >
               <img
-                src="/images/hero-sky-backdrop.webp"
-                alt="Clear blue sky with soft clouds above open farmland"
+                src="/images/hero-windmills-bg-clean.webp"
+                alt="Open farmland beneath a clear blue sky with distant wind turbines"
                 className="h-full w-full object-cover"
               />
             </motion.div>
           </div>
 
-          {/* Layer B: Real 1080p animated windmills with white background keyed out in WebGL.
+          {/* Layer B: Transparent hardware anti-aliased Three.js 3D PBR wind turbines.
               Left/right/bottom stay flush with the card; top stays completely open OVER the hero text. */}
           <div
             aria-hidden="true"
@@ -159,7 +159,7 @@ export function HeroSection() {
               style={{ y: imageY, scale: imageScale }}
               className={SCENE_CLASS}
             >
-              <WindmillVideoLayer />
+              <Windmill3DScene />
             </motion.div>
           </div>
 
