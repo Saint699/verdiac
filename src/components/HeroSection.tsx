@@ -6,6 +6,38 @@ import { HERO_STATS } from "@/data/verdiacData";
 import { MouseScrollIcon, VerdiacWatermark } from "./VerdiacIcons";
 import { EASE_OUT_EXPO, SPRING_GENTLE } from "@/lib/motion";
 
+const BIG_ROTORS = [
+  {
+    id: "mill-1",
+    left: "17.55%",
+    top: "25.78%",
+    width: "23.3%",
+    duration: "16s",
+    delay: "-1.5s",
+  },
+  {
+    id: "mill-2",
+    left: "66.95%",
+    top: "38.40%",
+    width: "17.1%",
+    duration: "13.5s",
+    delay: "-5.2s",
+  },
+  {
+    id: "mill-3",
+    left: "93.20%",
+    top: "45.16%",
+    width: "13.4%",
+    duration: "11.5s",
+    delay: "-8.4s",
+  },
+];
+
+// Pure locked 16:9 geometry (never mix competing w + min-h) shared by the clipped base
+// photo and unclipped breakout layer so rotors stay 100% welded to hubs on every screen.
+const SCENE_CLASS =
+  "absolute bottom-[-18px] left-1/2 aspect-[16/9] h-[126%] w-auto max-w-none -translate-x-[66.95%] sm:bottom-[-24px] sm:h-[145%] sm:-translate-x-[62%] lg:bottom-[-30px] lg:left-0 lg:h-auto lg:w-full lg:translate-x-0 origin-bottom will-change-transform";
+
 function AnimatedCounter({
   value,
   suffix,
@@ -58,8 +90,8 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
   const watermarkY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const watermarkRotate = useTransform(scrollYProgress, [0, 1], [0, 6]);
 
@@ -77,8 +109,8 @@ export function HeroSection() {
         <VerdiacWatermark className="h-auto w-full" />
       </motion.div>
 
-      {/* Top Headline Row */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[80px] pt-8 pb-7 lg:pt-[76px] lg:pb-[52px]">
+      {/* Top Headline Row — sits crisply above breakout blades for 100% legibility */}
+      <div className="relative z-20 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[80px] pt-8 pb-7 lg:pt-[76px] lg:pb-[52px]">
         <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="max-w-[740px] text-[36px] sm:text-[52px] lg:text-[74px] font-normal leading-[1.08] lg:leading-[1.06] tracking-[-0.03em] text-[#003034]">
             <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
@@ -120,33 +152,79 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Hero Media Frame */}
+      {/* Bottom Hero Media Frame + Unclipped Breakout Windmill Overlay */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[40px]">
         <motion.div
           initial={{ y: 24, scale: 0.99 }}
           animate={{ y: 0, scale: 1 }}
           transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
-          className="relative flex min-h-[500px] sm:min-h-[450px] lg:h-[434px] lg:min-h-0 w-full flex-col justify-end overflow-hidden rounded-t-[20px] bg-[#003034]"
+          className="relative flex min-h-[500px] sm:min-h-[450px] lg:h-[434px] lg:min-h-0 w-full flex-col justify-end"
         >
-          <motion.img
-            src="/images/hero-windmills.webp"
-            alt="Wind turbines standing in lush green farmland under a clear blue sky"
-            style={{ y: imageY, scale: imageScale, objectPosition: "50% 92%" }}
-            className="absolute inset-0 h-full w-full object-cover will-change-transform"
-          />
+          {/* 1. Clipped rounded card containing blade-free base photo & dark gradient scrim */}
+          <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden rounded-t-[20px] bg-[#4D86BA]">
+            <motion.div
+              style={{ y: imageY, scale: imageScale }}
+              className={SCENE_CLASS}
+            >
+              <img
+                src="/images/hero-windmills-base.webp"
+                alt="Wind turbines standing in lush green farmland under a clear blue sky"
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
 
-          {/* Scrim leaves clear sky/windmills above and strong legibility behind stats */}
+            {/* Scrim leaves clear sky/windmills above and strong legibility behind stats */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(3,3,3,0) 18%, rgba(3,3,3,0.35) 45%, rgba(3,3,3,0.88) 76%, rgba(3,3,3,0.95) 100%)",
+              }}
+            />
+          </div>
+
+          {/* 2. Unclipped breakout overlay: towers & 3 looping rotors rise cleanly onto the lime green hero */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(3,3,3,0) 18%, rgba(3,3,3,0.35) 45%, rgba(3,3,3,0.88) 76%, rgba(3,3,3,0.95) 100%)",
-            }}
-          />
+            className="pointer-events-none absolute inset-0 z-[8] overflow-visible"
+          >
+            <motion.div
+              style={{ y: imageY, scale: imageScale }}
+              className={SCENE_CLASS}
+            >
+              <img
+                src="/images/hero-windmills-towers-cutout.webp"
+                alt=""
+                className="h-full w-full object-cover"
+              />
 
-          {/* Bottom Stats & Explore More in normal flow on mobile so frame always fits text */}
-          <div className="relative z-10 flex flex-col gap-6 pt-[220px] px-6 pb-8 sm:pt-[190px] sm:px-10 sm:pb-12 md:flex-row md:items-end md:justify-between lg:pt-0 lg:px-[40px] lg:pb-[76px]">
+              {BIG_ROTORS.map((rotor) => (
+                <div
+                  key={rotor.id}
+                  style={{
+                    left: rotor.left,
+                    top: rotor.top,
+                    width: rotor.width,
+                  }}
+                  className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
+                >
+                  <img
+                    src="/images/hero-rotor.webp"
+                    alt=""
+                    className="h-full w-full object-contain animate-turbine-spin"
+                    style={{
+                      animationDuration: rotor.duration,
+                      animationDelay: rotor.delay,
+                    }}
+                  />
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* 3. Bottom Stats & Explore More in normal flow on mobile so frame always fits text */}
+          <div className="relative z-[12] flex flex-col gap-6 pt-[220px] px-6 pb-8 sm:pt-[190px] sm:px-10 sm:pb-12 md:flex-row md:items-end md:justify-between lg:pt-0 lg:px-[40px] lg:pb-[76px]">
             <div className="flex flex-wrap items-end gap-x-8 gap-y-5 sm:gap-x-10 lg:gap-x-[56px]">
               {HERO_STATS.map((stat, i) => (
                 <motion.div

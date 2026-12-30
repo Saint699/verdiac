@@ -39,3 +39,25 @@
   -webkit-mask-image: radial-gradient(ellipse 667px 508px at 48% 95%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 667px 508px at 48% 95%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
 }
+
+@keyframes turbine-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-turbine-spin {
+  animation-name: turbine-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-turbine-spin {
+    animation: none;
+  }
+}
