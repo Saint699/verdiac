@@ -10,7 +10,7 @@ import { EASE_OUT_EXPO, SPRING_GENTLE } from "@/lib/motion";
 // Pure locked 16:9 geometry shared by the clean photo backdrop and transparent Three.js 3D layer
 // so the field horizon, dike line, and turbine foundations stay 100% locked across every breakpoint.
 const SCENE_CLASS =
-  "absolute bottom-[-18px] left-1/2 aspect-[16/9] h-[126%] w-auto max-w-none -translate-x-[66.95%] sm:bottom-[-24px] sm:h-[145%] sm:-translate-x-[62%] lg:bottom-[-30px] lg:left-0 lg:h-auto lg:w-full lg:translate-x-0 origin-bottom will-change-transform";
+  "absolute bottom-[-40px] left-0 aspect-[16/9] h-[128%] w-auto max-w-none sm:bottom-[-36px] sm:h-[145%] lg:bottom-[-30px] lg:h-auto lg:w-full origin-bottom will-change-transform";
 
 function AnimatedCounter({
   value,
